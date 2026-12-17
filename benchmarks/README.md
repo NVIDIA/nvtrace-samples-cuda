@@ -17,7 +17,7 @@ The benchmarks are built as part of the NVIDIA Nsight Perf SDK samples.
 
 ### Running Benchmarks
 
-To achieve consistent and reliable results, use the provided script which sets the CPU to a fixed frequency:
+To achieve consistent and reliable results, use the provided script, which sets the CPU to a fixed frequency:
 
 ```bash
 # Run end-to-end CUDA benchmarks without NvTrace (baseline)
@@ -33,7 +33,10 @@ sudo ./RunCudaBenchmarks.sh nsys
 sudo ./RunCudaBenchmarks.sh nvTraceServiceInit
 ```
 
-**Note**: sudo privileges are required for the script to set the CPU clock to a fixed frequency
+**Requirements**:
+- `cpupower`, run through `sudo`, to hold the CPU at a fixed frequency
+- CPU frequency control in `/sys/devices/system/cpu/cpu0/cpufreq`
+- CPUs 12 to 15, where the script runs the benchmarks. To use other CPUs, set `BENCHMARK_CPU_SET`, for example `sudo BENCHMARK_CPU_SET=0-3 ./RunCudaBenchmarks.sh base`.
 
 ## Benchmark Categories
 
@@ -44,15 +47,15 @@ sudo ./RunCudaBenchmarks.sh nvTraceServiceInit
 
 | Benchmark Name | Description | Workload Type | Purpose |
 |---|---|---|---|
-| **EndToEnd** | Complete vector addition workflow (memory allocation, kernel launch) | Vector Operations | I/O Bandwidth limited scenarios |
-| **KernelAdd** | Vector addition kernel execution only | Vector Operations | CPU limited scenarios |
-| **KernelLargeWorkload** | Complex vector operations with tanh function | Vector Operations | GPU limited scenarios |
-| **SyncKernel_Empty** | Synchronous empty kernel launches | Immediate Kernel Launch | CPU limited scenarios |
-| **SyncKernel_WaitforNsec** | Synchronous kernels with specified wait times (1μs, 10μs, 100μs) | Immediate Kernel Launch | from CPU-limited to GPU-limited |
-| **AsyncDenseKernel_Empty** | Asynchronous empty kernel launches | Immediate Kernel Launch | CPU limited scenarios |
-| **AsyncDenseKernel_WaitforNsec** | Asynchronous kernels with specified wait times (1μs, 10μs, 100μs) | Immediate Kernel Launch | from CPU-limited to GPU-limited |
-| **AsyncSparseKernel_Empty** | Sparse asynchronous kernel launches | Immediate Kernel Launch | CPU limited scenarios |
-| **AsyncSparseKernel_WaitforNsec** | Sparse asynchronous kernels with specified wait times (1μs, 10μs, 100μs) | Immediate Kernel Launch | from CPU-limited to GPU-limited |
+| **EndToEnd** | Complete vector addition workflow (memory allocation, kernel launch) | Vector Operations | I/O bandwidth-limited scenarios |
+| **KernelAdd** | Vector addition kernel execution only | Vector Operations | CPU-limited scenarios |
+| **KernelLargeWorkload** | Complex vector operations with tanh function | Vector Operations | GPU-limited scenarios |
+| **SyncKernel_Empty** | Synchronous empty kernel launches | Immediate Kernel Launch | CPU-limited scenarios |
+| **SyncKernel_WaitforNsec** | Synchronous kernels with specified wait times (1μs, 10μs, 100μs) | Immediate Kernel Launch | From CPU-limited to GPU-limited |
+| **AsyncDenseKernel_Empty** | Asynchronous empty kernel launches | Immediate Kernel Launch | CPU-limited scenarios |
+| **AsyncDenseKernel_WaitforNsec** | Asynchronous kernels with specified wait times (1μs, 10μs, 100μs) | Immediate Kernel Launch | From CPU-limited to GPU-limited |
+| **AsyncSparseKernel_Empty** | Sparse asynchronous kernel launches | Immediate Kernel Launch | CPU-limited scenarios |
+| **AsyncSparseKernel_WaitforNsec** | Sparse asynchronous kernels with specified wait times (1μs, 10μs, 100μs) | Immediate Kernel Launch | From CPU-limited to GPU-limited |
 | **AsyncGraphKernel_Empty** | CUDA Graph-based kernel launches | Graph Kernel Launch | |
 | **AsyncGraphKernel_WaitforNsec** | CUDA Graph kernels with specified wait times (1μs, 10μs, 100μs) | Graph Kernel Launch | |
 | **cudaDriverGetVersion** | CUDA Runtime API version query | Runtime API | Isolates runtime API trace overhead for a very fast function |
@@ -69,7 +72,7 @@ sudo ./RunCudaBenchmarks.sh nvTraceServiceInit
 
 **Graph benchmarks** record a single memset or memcpy node via CUDA stream capture (`cudaStreamBeginCapture` / `cudaStreamEndCapture`), instantiate the graph once, then time repeated `cudaGraphLaunch` calls.
 
-**Converted graph benchmarks** build explicit `CU_GRAPH_NODE_TYPE_MEMSET` / `CU_GRAPH_NODE_TYPE_MEMCPY` nodes inside a conditional graph body (matching `CudaApiTraceInDriverGraphNodeTest`). During `cuGraphInstantiate`, the driver lowers these memory nodes to internal kernel nodes.
+**Converted graph benchmarks** build explicit `CU_GRAPH_NODE_TYPE_MEMSET` / `CU_GRAPH_NODE_TYPE_MEMCPY` nodes inside a conditional graph body. During `cuGraphInstantiate`, the driver lowers these memory nodes to internal kernel nodes.
 
 | Benchmark Name | Description | Transfer Direction |
 |---|---|---|

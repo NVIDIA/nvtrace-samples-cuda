@@ -13,10 +13,10 @@ The Coupled BF16 HMMA sample is original to the NVIDIA Nsight Perf SDK. The othe
 
 1. Build the SDK package.
 
-2. Launch `./TestNvTraceCudaContinuousProfiling` application
-```shell
-./TestNvTraceCudaContinuousProfiling
-```
+2. Launch the `TestNvTraceCudaContinuousProfiling` application:
+   ```shell
+   ./TestNvTraceCudaContinuousProfiling
+   ```
 
 3. Open the generated `nvtrace.perfetto-trace` in <https://ui.perfetto.dev>.
 
@@ -35,7 +35,7 @@ There are 7 samples from which you can **select** which ones you would like to r
 | 6                | Immediate Memset |
 | 7                | Host Callbacks |
 
-**Examples**
+### Examples
 
 Run only MultiGPU and Coupled BF16 HMMA:
 
@@ -57,10 +57,12 @@ Run MultiGPU and Coupled BF16 HMMA 20 times each:
 
 ## Options
 
+Give a boolean option its value after `=`, as in `--snapshot=true`. If a space comes before the value, the tool ignores the value and turns the option on.
+
 - `--iterations <count>`: iterations per selected workload; default `5`.
 - `--timeout-ms <ms>`: maximum wait for service initialization.
 - `--samples <ids>`: comma-separated workload selections; default `0` for all.
-- `--nvtrace <bool>`: enable or disable NvTrace profiling; default `true`.
-- `--snapshot <bool>`: use `TsfSnapshotConsumer` instead of `StreamingConsumer`; default `false`.
+- `--nvtrace=<bool>`: enable or disable NvTrace profiling; default `true`.
+- `--snapshot=<bool>`: use `TsfSnapshotConsumer` instead of `StreamingConsumer`; default `false`.
 - `--trace-output-path <path>`: exported Perfetto trace path; default `nvtrace.perfetto-trace`.
 - `--help`: print usage.

@@ -10,7 +10,7 @@
 ./DataModelValidator \
     --duration-ms 10000 \
     --processN 1 \
-    --output validation.perfetto-trace
+    --output validation.perfetto-trace.zip
 ```
 
 Run the CUDA workload in another terminal during the collection window. Choose a duration long enough to cover the workload. Open the optional exported trace in [Perfetto](https://ui.perfetto.dev).
